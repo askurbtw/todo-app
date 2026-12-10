@@ -4,6 +4,7 @@ import cors from 'cors';
 import { sequelize } from './db.js';
 import './models/index.js';
 import authRoutes from './routes/auth.js';
+import taskRoutes from './routes/tasks.js';
 const PORT = 3000
 
 
@@ -19,7 +20,7 @@ app.get('/health', (req,res)=>{
 })
 
 app.use('/api/auth', authRoutes);
-
+app.use('/api/tasks', taskRoutes);
 app.use((err, req, res, next) => {
   console.error(err);
   res.status(500).json({ message: 'Internal server error' });
