@@ -7,3 +7,8 @@ export const User = sequelize.define('User', {
   passwordHash: { type: DataTypes.STRING, allowNull: false },
   nickname: { type: DataTypes.STRING(15), allowNull: false, unique: true },
 }, { tableName: 'users', underscored: true });
+User.prototype.toJSON = function () {
+  const values = { ...this.get() };
+  delete values.passwordHash;
+  return values;
+};
